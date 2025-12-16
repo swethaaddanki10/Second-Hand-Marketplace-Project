@@ -1,0 +1,144 @@
+/* frontend/style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Global Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #e0f7fa, #e8f5e9); /* Light Blue to Light Green Gradient */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container Styling */
+.container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12); /* Soft Shadow */
+  width: 400px;
+  animation: fadeIn 0.5s ease;
+}
+
+/* Fade-In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Heading Styling */
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2e7d32; /* Deep Green for Eco-Theme */
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Form Styling */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input,
+textarea,
+select,
+button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #c8e6c9; /* Light Green Border */
+  border-radius: 8px;
+  font-size: 16px;
+  color: #424242;
+  background-color: #fafafa;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #66bb6a; /* Brighter Green on Focus */
+  box-shadow: 0 0 10px rgba(102, 187, 106, 0.3);
+  outline: none;
+}
+
+/* Textarea Styling */
+textarea {
+  resize: none;
+  height: 100px;
+}
+
+/* Select Styling */
+select {
+  cursor: pointer;
+}
+
+/* Button Styling */
+button {
+  background: linear-gradient(135deg, #43a047, #2e7d32); /* Green Gradient */
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 8px rgba(67, 160, 71, 0.2);
+}
+
+button:hover {
+  background: linear-gradient(135deg, #2e7d32, #1b5e20); /* Darker Green on Hover */
+  box-shadow: 0 6px 12px rgba(46, 125, 50, 0.3);
+}
+
+/* Success Message Styling */
+#message {
+  margin-top: 10px;
+  font-size: 16px;
+  text-align: center;
+  color: #43a047; /* Green for Success */
+}
+
+#phone {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-size: 14px;
+  }
+}

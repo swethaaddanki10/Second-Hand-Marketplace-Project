@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List a Product</title>
+    <link rel="stylesheet" href="css/page1.css" >
+  </head>
+  <body>
+    <div class="container">
+      <h2>List a Product</h2>
+      <form id="productForm" enctype="multipart/form-data">
+        <input type="text" id="name" placeholder="Product Name" required />
+        <textarea id="description" placeholder="Description" required></textarea>
+        <input type="number" id="price" placeholder="Price" required />
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <select id="category" class="form-select" required>
+              <option value="furniture">Furniture</option>
+              <option value="electronics">Electronics</option>
+              <option value="clothing">Clothing</option>
+              <option value="vehicles">Vehicles</option>
+              <option value="books">Books</option>
+              <option value="fashion">Fashion</option>
+              <option value="others">Others</option>
+          </select>
+      </div>
+        <input type="tel" id="phone" placeholder="Contact Phone Number" 
+              pattern="[0-9]{10}" 
+              title="Please enter a 10-digit phone number (no spaces or dashes)" 
+              required />
+        <input type="file" id="images" multiple required />
+        <button type="submit">List Product</button>
+      </form>
+      <div id="message"></div>
+    </div>
+
+    <script>
+  document.getElementById('productForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const userEmail = localStorage.getItem('userEmail'); // Add this line
+      if (!userEmail) {
+          alert('Please log in first');
+          window.location.href = 'login.html';
+          return;
+      }
+
+      const name = document.getElementById('name').value;
+      const price = document.getElementById('price').value;
+      const imageInput = document.getElementById('images');
+      const file = imageInput.files[0];
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+          const newProduct = {
+              id: Date.now(),
+              name: name,
+              price: parseFloat(price),
+              status: "Active",
+              img: e.target.result,
+              ecoScore: 'medium',
+              category: document.getElementById('category').value,
+              description: document.getElementById('description').value,
+              phone: document.getElementById('phone').value,
+              seller: userEmail // ✅ Save seller info
+          };
+
+          let listings = JSON.parse(localStorage.getItem('listings') || '[]');
+          listings.push(newProduct);
+          localStorage.setItem('listings', JSON.stringify(listings));
+
+          alert('Product listed successfully!');
+          window.location.href = 'dashboard.html';
+      };
+      reader.readAsDataURL(file);
+  });
+
+  </script>
+  </body>
+  </html>

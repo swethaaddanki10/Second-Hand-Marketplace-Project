@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Products | Second-Hand Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f4f7f6, #e3edf7);
+            color: #333;
+        }
+
+        /* Container */
+        .container {
+            margin-top: 20px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 15px;
+            border: 2px solid;
+            border-radius: 25px;
+            outline: none;
+            font-size: 16px;
+            background: #fff;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0px 4px 10px rgba(97, 255, 107, 0.779);
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .search-input:focus {
+            border-color: #17b148;
+            box-shadow: 0px 0px 12px rgba(69, 255, 59, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Filters Section */
+        .filter-section {
+            background: whitesmoke;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 4px 4px 15px rgba(69, 255, 59, 0.6);
+            transition: 0.3s ease-in-out;
+        }
+
+        .filter-section:hover {
+            box-shadow: 6px 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .filter-section h5 {
+            font-size: 20px;
+            font-weight: bold;
+            color: black;
+            margin-bottom: 15px;
+        }
+
+        .filter-section select {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid hsl(0, 0%, 87%);
+            transition: 0.3s ease-in-out;
+        }
+
+        .filter-section select:hover {
+            border-color:hsl(0, 0%, 87%);
+        }
+
+        /* Apply Filters Button */
+        .btn-apply {
+            width: 100%;
+            background: linear-gradient(45deg, #5fe08c, #17b148);
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            color: #fff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-apply:hover {
+            background: linear-gradient(45deg,#5fe08c, #17b148);
+            transform: scale(1.05);
+        }
+
+        /* Product Card */
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            margin: 25px;
+            padding: 35px;
+            background: #ffffff;
+            box-shadow: 3px 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 3px 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .product-card h5 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* View Details Button */
+        .product-card button {
+            width: 100%;
+            background: linear-gradient(45deg, #5fe08c, #17b148);
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border-radius: 8px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .product-card button:hover {
+            background: linear-gradient(45deg,#5fe08c, #17b148);
+            transform: scale(1.05);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">Browse Products</h2>
+        <div class="row">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="search-bar" class="search-input" placeholder="🔍 Search for products..." onkeyup="searchProducts()">
+            </div>
+            
+            <!-- Filters Section -->
+            <div class="col-md-3">
+                <div class="filter-section">
+                    <h5>Filters</h5>
+                    <label for="category">Category:</label>
+                    <select id="category" class="form-control">
+                        <option value="all">All</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="vehicles">Vehicles</option>
+                        <option value="Books">Books</option>
+                        <option value="fashion">Fashion</option>
+                    </select>
+                    <label for="price">Price Range:</label>
+                    <select id="price" class="form-control">
+                        <option value="all">All</option>
+                        <option value="0-5000">₹0 - ₹5000</option>
+                        <option value="5000-20000">₹5000 - ₹20000</option>
+                        <option value="20000-50000">₹20000 - ₹50000</option>
+                        <option value="50000+">₹50000+</option>
+                    </select>
+                    <label for="eco-score">Eco-Score:</label>
+                    <select id="eco-score" class="form-control">
+                        <option value="all">All</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <button class="btn btn-primary mt-3 btn-apply" onclick="applyFilters()">Apply Filters</button>
+                </div>
+            </div>
+            
+            <!-- Product Listing -->
+            <div class="col-md-9">
+                <div class="row" id="product-list">
+                    <!-- Products will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    let allProducts = [];
+    
+    async function fetchProducts() {
+        try {
+            const response = await fetch('http://localhost:5000/api/products');
+            const newProducts = await response.json();
+
+            // Process API products
+            const apiProducts = newProducts.map(p => ({
+                id: p.id,
+                name: p.name,
+                category: p.category?.toLowerCase() || 'others',
+                price: p.price,
+                ecoScore: p.ecoScore || 'medium',
+                image: p.images?.[0] || p.image || 'https://via.placeholder.com/300',
+                status: p.status || 'active',
+                phone: p.phone,
+                description: p.description
+            }));
+
+            // Process localStorage products
+            const localStorageListings = JSON.parse(localStorage.getItem('listings') || '[]');
+            const localProducts = localStorageListings.map(p => ({
+                id: p.id,
+                name: p.name,
+                category: p.category?.toLowerCase() || 'others',
+                price: p.price,
+                ecoScore: p.ecoScore || 'medium',
+                image: p.img || p.image || 'https://via.placeholder.com/300',
+                status: p.status || 'active',
+                phone: p.phone,
+                description: p.description
+            }));
+
+            // Combine all products
+            allProducts = [...apiProducts, ...localProducts];
+            
+            // Debug: Check images
+            console.log('All products:', allProducts);
+            
+            applyFilters();
+        } catch (error) {
+            console.error('Error fetching products:', error);
+            // Fallback to localStorage products if API fails
+            const localStorageListings = JSON.parse(localStorage.getItem('listings') || '[]');
+            const localProducts = localStorageListings.map(p => ({
+                id: p.id,
+                name: p.name,
+                category: p.category?.toLowerCase() || 'others',
+                price: p.price,
+                ecoScore: p.ecoScore || 'medium',
+                image: p.img || p.image || 'https://via.placeholder.com/300',
+                status: p.status || 'active',
+                phone: p.phone,
+                description: p.description
+            }));
+            allProducts = [...localProducts];
+            applyFilters();
+        }
+    }
+
+    function displayProducts(productsToDisplay) {
+        const productList = document.getElementById("product-list");
+        productList.innerHTML = "";
+
+        productsToDisplay.forEach(product => {
+            // Fix image URL - decode if it's encoded
+            let imageUrl = product.image;
+            try {
+                // Try to decode if it's URL encoded
+                if (imageUrl.includes('%')) {
+                    imageUrl = decodeURIComponent(imageUrl);
+                }
+            } catch (e) {
+                console.log('Error decoding image URL:', e);
+            }
+            
+            productList.innerHTML += `
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="${imageUrl}" alt="${product.name}" 
+                             onerror="this.onerror=null;this.src='https://via.placeholder.com/300?text=Product+Image'">
+                        <h5>${product.name}</h5>
+                        <p>Price: ₹${product.price.toLocaleString('en-IN')}</p>
+                        <p>Eco-Score: ${product.ecoScore}</p>
+                        <button class="btn btn-primary" onclick="viewDetails(${product.id})">View Details</button>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function applyFilters() {
+        const selectedCategory = document.getElementById("category").value.toLowerCase();
+        const selectedPrice = document.getElementById("price").value;
+        const selectedEcoScore = document.getElementById("eco-score").value.toLowerCase();
+
+        const filteredProducts = allProducts.filter(product => {
+            if (product.status === 'sold') return false;
+
+            const categoryMatch = selectedCategory === 'all' || 
+                                  (product.category === selectedCategory);
+
+            let priceMatch = true;
+            if (selectedPrice !== 'all') {
+                const [min, max] = selectedPrice.split(/[-+]/).map(Number);
+                priceMatch = max ? 
+                    (product.price >= min && product.price <= max) :
+                    (product.price >= min);
+            }
+
+            const ecoMatch = selectedEcoScore === 'all' || 
+                             (product.ecoScore.toLowerCase() === selectedEcoScore);
+
+            return categoryMatch && priceMatch && ecoMatch;
+        });
+
+        displayProducts(filteredProducts);
+    }
+
+    function searchProducts() {
+        const searchQuery = document.getElementById("search-bar").value.toLowerCase();
+        const filteredProducts = allProducts.filter(product =>
+            product.name.toLowerCase().includes(searchQuery)
+        );
+        displayProducts(filteredProducts);
+    }
+
+    function viewDetails(productId) {
+        const product = allProducts.find(p => p.id == productId);
+        if (!product) {
+            alert('Product not found');
+            return;
+        }
+        
+        // Store product in sessionStorage instead of URL parameters
+        sessionStorage.setItem('currentProduct', JSON.stringify(product));
+        
+        // Navigate to details page
+        window.location.href = 'product-details.html';
+    }
+
+    window.onload = fetchProducts;
+</script>
+    
+</body>
+</html>

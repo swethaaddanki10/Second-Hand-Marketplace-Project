@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | Second-Hand Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .chat-container {
+            display: flex;
+            height: 80vh;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .conversation-list {
+            width: 30%;
+            border-right: 1px solid #ddd;
+            overflow-y: auto;
+        }
+        .chat-area {
+            width: 70%;
+            display: flex;
+            flex-direction: column;
+        }
+        .messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        .message-input {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+        }
+        .conversation-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        .conversation-item:hover {
+            background-color: #f8f9fa;
+        }
+        .conversation-item.active {
+            background-color: #e9f5ff;
+        }
+        .message {
+            margin-bottom: 12px;
+            max-width: 70%;
+        }
+        .message.sent {
+            margin-left: auto;
+            background-color: #d4edda;
+            border-radius: 12px 12px 0 12px;
+            padding: 8px 12px;
+        }
+        .message.received {
+            margin-right: auto;
+            background-color: #f8f9fa;
+            border-radius: 12px 12px 12px 0;
+            padding: 8px 12px;
+        }
+        .message-info {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Messages</h2>
+        <div class="chat-container mt-3">
+            <div class="conversation-list" id="conversationList">
+                <!-- Conversations will be loaded here -->
+            </div>
+            <div class="chat-area">
+                <div class="messages" id="messagesArea">
+                    <!-- Messages will be loaded here -->
+                    <div class="text-center text-muted mt-5">
+                        Select a conversation to view messages
+                    </div>
+                </div>
+                <div class="message-input" id="messageInputContainer" style="display: none;">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="messageInput" placeholder="Type your message...">
+                        <button class="btn btn-primary" id="sendButton">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/chat-data.js"></script>
+    <script>
+        // Initialize chat system
+        ChatSystem.init();
+        const currentUser = localStorage.getItem('currentUser');
+        const currentRole = localStorage.getItem('userRole');
+        
+        // Load conversations for current user
+        function loadConversations() {
+            const convList = document.getElementById('conversationList');
+            convList.innerHTML = '';
+            
+            const conversations = ChatSystem.getUserConversations(currentUser);
+            
+            if (conversations.length === 0) {
+                convList.innerHTML = '<div class="p-3 text-muted">No conversations yet</div>';
+                return;
+            }
+            
+            conversations.forEach(conv => {
+                const otherParticipants = conv.participants.filter(p => p !== currentUser);
+                const convItem = document.createElement('div');
+                convItem.className = 'conversation-item';
+                convItem.innerHTML = `
+                    <strong>${otherParticipants.join(', ')}</strong>
+                    ${conv.productId ? `<div class="text-muted small">Product ID: ${conv.productId}</div>` : ''}
+                    <div class="text-muted small">${conv.messages.length} messages</div>
+                `;
+                convItem.addEventListener('click', () => loadMessages(conv.id));
+                convList.appendChild(convItem);
+            });
+        }
+        
+        // Load messages for a conversation
+        function loadMessages(conversationId) {
+            const conversation = ChatSystem.conversations.find(c => c.id === conversationId);
+            if (!conversation) return;
+            
+            const messagesArea = document.getElementById('messagesArea');
+            messagesArea.innerHTML = '';
+            
+            conversation.messages.forEach(msg => {
+                const isSent = msg.sender === currentUser;
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isSent ? 'sent' : 'received'}`;
+                messageDiv.innerHTML = `
+                    <div class="message-text">${msg.text}</div>
+                    <div class="message-info">
+                        ${isSent ? 'You' : msg.sender} • ${new Date(msg.timestamp).toLocaleString()}
+                    </div>
+                `;
+                messagesArea.appendChild(messageDiv);
+            });
+            
+            // Scroll to bottom
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+            
+            // Show message input
+            document.getElementById('messageInputContainer').style.display = 'block';
+            
+            // Set up send button
+            document.getElementById('sendButton').onclick = function() {
+                const messageInput = document.getElementById('messageInput');
+                if (messageInput.value.trim()) {
+                    ChatSystem.addMessage(conversationId, currentUser, messageInput.value.trim());
+                    messageInput.value = '';
+                    loadMessages(conversationId);
+                }
+            };
+        }
+        
+        // Initial load
+        loadConversations();
+        
+        // For demo purposes - in a real app you would have proper user authentication
+        if (!currentUser) {
+            // Demo login - remove this in production
+            localStorage.setItem('currentUser', 'buyer1');
+            localStorage.setItem('userRole', 'buyer');
+            loadConversations();
+        }
+    </script>
+</body>
+</html>
